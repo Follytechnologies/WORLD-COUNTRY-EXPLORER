@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atlas — World Country Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="page-texture"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <span class="brand-icon">🌍</span>
+      <div>
+        <div class="brand-name">Atlas</div>
+        <div class="brand-tagline">World Country Explorer</div>
+      </div>
+    </div>
+
+    <div class="header-stats" id="headerStats">
+      <div class="stat-pill" id="statTotal">— countries</div>
+      <div class="stat-pill" id="statRegion">All regions</div>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">◑</button>
+  </header>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search country, capital, language…" class="search-input"/>
+      <button class="search-clear" id="searchClear" style="display:none">✕</button>
+    </div>
+
+    <div class="filters">
+      <select class="filter-select" id="regionFilter">
+        <option value="">All Regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+        <option value="Antarctic">Antarctic</option>
+      </select>
+
+      <select class="filter-select" id="sortFilter">
+        <option value="name">Name A–Z</option>
+        <option value="name-desc">Name Z–A</option>
+        <option value="population">Population ↓</option>
+        <option value="area">Area ↓</option>
+      </select>
+
+      <div class="view-toggle">
+        <button class="view-btn active" id="viewGrid" title="Grid">⊞</button>
+        <button class="view-btn" id="viewList" title="List">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results bar -->
+  <div class="results-bar">
+    <span id="resultsCount">Loading…</span>
+    <div class="region-pills" id="regionPills"></div>
+  </div>
+
+  <!-- Country Grid -->
+  <main id="countryGrid" class="country-grid">
+    <!-- Skeleton cards -->
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+    <div class="country-card skeleton"></div>
+  </main>
+
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">🗺️</div>
+    <div class="empty-title">No countries found</div>
+    <div class="empty-sub">Try a different search or filter</div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="countryModal">
+      <button class="modal-close" id="modalClose">✕</button>
+
+      <div class="modal-flag" id="modalFlag"></div>
+
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div>
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-native" id="modalNative"></div>
+          </div>
+          <div class="modal-region-badge" id="modalRegionBadge"></div>
+        </div>
+
+        <div class="modal-stats-grid" id="modalStatsGrid"></div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Languages</div>
+          <div class="modal-tags" id="modalLanguages"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Currencies</div>
+          <div class="modal-tags" id="modalCurrencies"></div>
+        </div>
+
+        <div class="modal-section" id="borderSection">
+          <div class="modal-section-title">Border Countries</div>
+          <div class="modal-tags" id="modalBorders"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Timezones</div>
+          <div class="modal-tags" id="modalTimezones"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Atlas · Data by REST Countries API · No API key required</span>
+    <span>Ahmad Project</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
