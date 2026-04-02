@@ -95,5 +95,5 @@ MIT — free to use and modify.
 **Abdulhakeem Ahmad .F** — Pure Mathematics student & Software Developer  
 🖨️ Founder of **Folly Technologies & D'BEST Design & Prints**
 
-- GitHub: [@YOUR_USERNAME](https://github.com/Follytechnologies)
+- GitHub: [@Abdulhakeem Ahmad Folorunso](https://github.com/Follytechnologies)
 
